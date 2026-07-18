@@ -1,0 +1,141 @@
+# first you have to run that 
+npx create-expo-app@latest MyApp
+cd MyApp
+
+# the you have to run these installations initials
+npx expo install \
+  nativewind \
+  tailwindcss \
+  react-native-safe-area-context \
+  react-native-screens \
+  expo-router \
+  expo-status-bar \
+  expo-font \
+  expo-linking \
+  expo-constants \
+  expo-secure-store
+
+  #also helpful lib
+  npm install --save-dev prettier
+
+
+  #then run 
+  npx tailwindcss init
+  #replace the tailwind.config.js with 
+
+  "/** @type {import('tailwindcss').Config} */
+module.exports = {
+  content: [
+    './app/**/*.{js,jsx,ts,tsx}',
+    './components/**/*.{js,jsx,ts,tsx}',
+  ],
+  presets: [require('nativewind/preset')],
+  theme: {
+    extend: {},
+  },
+  plugins: [],
+};"
+
+
+#Step 4 — Create global.css
+nano global.css
+Paste:
+css@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+
+#Step 5 — Fix babel.config.js
+#Replace everything in babel.config.js:
+
+module.exports = function (api) {
+  api.cache(true);
+  return {
+    presets: [
+      ['babel-preset-expo', { jsxImportSource: 'nativewind' }],
+      'nativewind/babel',
+    ],
+  };
+};
+
+
+#Step 6 — Create metro.config.js
+
+nano metro.config.js
+Paste:
+
+const { getDefaultConfig } = require('expo/metro-config');
+const { withNativeWind } = require('nativewind/metro');
+
+const config = getDefaultConfig(__dirname);
+
+module.exports = withNativeWind(config, { input: './global.css' });
+
+#inside the app json make sure these things exist 
+{
+  "expo": {
+    "name": "MyApp",
+    "slug": "myapp",
+    "version": "1.0.0",
+    "scheme": "myapp",
+    "platforms": ["ios", "android"],
+    "android": {
+      "package": "com.myapp.app"
+    }
+  }
+}
+
+
+#Step 8 — Setup Root Layout
+#Create app/_layout.jsx:
+
+import '../global.css';
+import { Stack } from 'expo-router';
+import { SafeAreaProvider } from 'react-native-safe-area-context';
+
+export default function RootLayout() {
+  return (
+    <SafeAreaProvider>
+      <Stack screenOptions={{ headerShown: false }} />
+    </SafeAreaProvider>
+  );
+}
+
+# run this to made the code of already into side example
+npm run reset-project   
+
+Step 9 — Create First Screen
+Create app/index.jsx:
+
+import { View, Text, TouchableOpacity } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
+
+export default function HomeScreen() {
+  return (
+    <SafeAreaView className="flex-1 bg-white">
+      <View className="flex-1 items-center justify-center px-6">
+        <Text className="text-3xl font-bold text-blue-600 mb-4">
+          Hello NativeWind!
+        </Text>
+        <Text className="text-gray-500 text-center mb-8">
+          Tailwind CSS working in React Native
+        </Text>
+        <TouchableOpacity className="bg-blue-600 px-8 py-4 rounded-xl">
+          <Text className="text-white font-bold text-base">Get Started</Text>
+        </TouchableOpacity>
+      </View>
+    </SafeAreaView>
+  );
+}
+
+
+#install that also
+npm install babel-preset-expo --save-dev
+
+
+#run that is there any dependancy issue here 
+npx expo install --fix -- --legacy-peer-deps
+
+
+#finally ran this 
+npx expo start --clear     ok good to go good luck for building the app

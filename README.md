@@ -1,50 +1,76 @@
-# Welcome to your Expo app 👋
+# Todo App with Secure Login and Notes
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+A polished Expo app built with `expo-router`, `expo-sqlite`, and native authentication support. This project combines a task manager and a notes workspace with secure login, password reset, and smooth navigation.
 
-## Get started
+## Key Features
 
-1. Install dependencies
+- Secure login flow with password authentication
+- "Forgot Password" support for user recovery
+- Biometric authentication via device Face ID / fingerprint
+- Todo list with add, edit, delete, due date, and sorting
+- Notepad section with unlimited notes and detail pages
+- Local persistence using SQLite for todos and notes
+- Responsive layout with safe-area support and tab-aware input placement
 
-   ```bash
-   npm install
-   ```
+## Project Structure
 
-2. Start the app
+- `app/index.jsx` — login screen, registration, password recovery, biometric check
+- `app/(main)/todo.jsx` — todo management screen with sorting and due dates
+- `app/(main)/notepad.jsx` — note list, add/edit/delete and navigation to note details
+- `app/(main)/notepad/[id].jsx` — individual note detail view
+- `services/database.js` — SQLite data layer for users, todos, and notes
+- `services/UserContext.js` — shared user state across the app
 
-   ```bash
-   npx expo start
-   ```
+## Installation
 
-In the output, you'll find options to open the app in a
-
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
-
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
-
-## Get a fresh project
-
-When you're ready, run:
+Install dependencies locally:
 
 ```bash
-npm run reset-project
+npm install
 ```
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+## Running the App
 
-## Learn more
+Start the Expo development server:
 
-To learn more about developing your project with Expo, look at the following resources:
+```bash
+npm start
+```
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+Then choose one of the available targets from the Expo CLI:
 
-## Join the community
+- Android emulator
+- iOS simulator
+- Expo Go
+- Web browser
 
-Join our community of developers creating universal apps.
+## Useful Scripts
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+- `npm start` — launch Expo development server
+- `npm run android` — open the app on Android
+- `npm run ios` — open the app on iOS
+- `npm run web` — run the app in a browser
+- `npm run lint` — run Expo linting
+
+## Dependencies
+
+This app is built on Expo SDK 54 and includes:
+
+- `expo` / `expo-router`
+- `expo-sqlite` for local data storage
+- `expo-local-authentication` for biometrics
+- `@react-native-community/datetimepicker` for date selection
+- `nativewind` for styling
+- `react-native-safe-area-context` for layout safety
+
+## Notes for GitHub
+
+This repository is ready to showcase a real mobile-focused productivity app. It demonstrates:
+
+- full-stack local mobile features
+- secure access and password recovery
+- data persistence in SQLite
+- clean routing and navigation
+- thoughtful UI layout for tabbed mobile screens
+
+Feel free to customize the branding, add more user profiles, or extend the note and todo features for a full productivity suite.
